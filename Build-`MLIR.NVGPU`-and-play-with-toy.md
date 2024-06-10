@@ -12,6 +12,11 @@ cmake -G Ninja ../llvm \
         -DPython3_EXECUTABLE=$(which python)
 ```
 
+- Add `mlir` into `PYTHONPATH`
+```bash
+export PYTHONPATH=path/to/build/tools/mlir/python_packages/mlir_core:$PYTHONPATH
+```
+
 - set `mlir_cuda_runtime` as supported lib
 ```bash
 SUPPORT_LIB=./build/lib/libmlir_cuda_runtime.so  python ./mlir/test/Examples/NVGPU/Ch4.py
