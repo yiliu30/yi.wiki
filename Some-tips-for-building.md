@@ -1,0 +1,3 @@
+- !!! **Remove** the `build` folder before the new building
+- Extend the `LIBRARY_PATH` to find the lib during the linking stage
+- Extend the `C_INCLUDE_PATH` and `CPLUS_INCLUDE_PATH` to let the compiler look for the header files
