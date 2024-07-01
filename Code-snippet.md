@@ -1,3 +1,5 @@
+# Python
+
 ### Manual seed
 ```python
 seed = 0
@@ -9,7 +11,7 @@ torch.cuda.manual_seed(seed)
 import numpy as np
 np.random.seed(seed)
 ```
-
+# Shell
 ### NUMA For benchmark
 ```bash
 # specify the memory nodes from which memory should be allocated.
