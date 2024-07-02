@@ -21,3 +21,39 @@ OMP_NUM_THREADS=12 numactl -m 0 -C 0-11  python main.py
 # OMP_NUM_THREADS=<num_threads> numactl -c -C <start_core>-<end_core>  python main.py
 OMP_NUM_THREADS=12 numactl -l -C 0-11  python main.py
 ```
+
+### Benckmark LLMs
+- Tokens/second
+https://github.com/casper-hansen/AutoAWQ/blob/main/examples/benchmark.py
+
+```bash
+def generate_torch(model, input_ids, n_generate):
+    context_time = 0
+    generate_time = []
+
+    with torch.inference_mode():
+        for i in range(n_generate):
+            if DEVICE != "cpu":
+                torch.cuda.synchronize()
+            start = time.time()
+
+            if i == 0:
+                # prefill context
+                inputs = torch.as_tensor(input_ids, device=next(model.parameters()).device)
+            else:
+                # decode tokens
+                inputs = torch.as_tensor(token, device=next(model.parameters()).device)
+
+            out = model(inputs, use_cache=True)
+
+            if DEVICE != "cpu":
+                torch.cuda.synchronize()
+            token = out[0][:, -1].max(1)[1].unsqueeze(1)
+
+            if i == 0:
+                context_time += time.time() - start
+            else:
+                generate_time.append(time.time() - start)
+
+    return context_time, generate_time
+```
