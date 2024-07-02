@@ -12,6 +12,41 @@ import numpy as np
 np.random.seed(seed)
 ```
 # Shell
+### Some useful alias
+
+```bash
+gitrmb() {
+  # Loop through all provided branch names
+  for branch in "$@"
+  do
+    # Try to delete the local branch
+    if git branch -d "$branch" 2>/dev/null; then
+      echo "Successfully deleted local branch: $branch"
+    else
+      # If the branch was not merged, force delete it
+      if git branch -D "$branch" 2>/dev/null; then
+        echo "Forcefully deleted local branch: $branch"
+      else
+        echo "Failed to delete local branch: $branch"
+      fi
+    fi
+
+    # Try to delete the remote branch
+    if git push origin --delete "$branch" 2>/dev/null; then
+      echo "Successfully deleted remote branch: $branch"
+    else
+      echo "Failed to delete remote branch or branch does not exist remotely: $branch"
+    fi
+  done
+}
+
+alias condact='conda activate '
+alias p='python 
+alias exportpath='export PYTHONPATH=$PYTHONPATH:$PWD'
+
+```
+
+
 ### NUMA For benchmark
 ```bash
 OMP_NUM_THREADS=24 numactl -l -C 0-11,24-35  python main.py
