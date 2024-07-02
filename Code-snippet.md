@@ -14,6 +14,7 @@ np.random.seed(seed)
 # Shell
 ### NUMA For benchmark
 ```bash
+OMP_NUM_THREADS=24 numactl -l -C 0-11,24-35  python main.py
 # specify the memory nodes from which memory should be allocated.
 # OMP_NUM_THREADS=<num_threads> numactl -m <node_index> -C <start_core>-<end_core>  python main.py
 OMP_NUM_THREADS=12 numactl -m 0 -C 0-11  python main.py
