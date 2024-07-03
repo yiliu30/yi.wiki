@@ -58,6 +58,11 @@ OMP_NUM_THREADS=12 numactl -m 0 -C 0-11  python main.py
 OMP_NUM_THREADS=12 numactl -l -C 0-11  python main.py
 ```
 
+### taskset
+```bash
+taskset -c 0-11 python xxx
+```
+
 ### Benckmark LLMs
 - Tokens/second
 https://github.com/casper-hansen/AutoAWQ/blob/main/examples/benchmark.py
