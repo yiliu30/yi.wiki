@@ -11,6 +11,14 @@ torch.cuda.manual_seed(seed)
 import numpy as np
 np.random.seed(seed)
 ```
+
+# conda
+
+```bash
+# update g++/gcc
+conda install -c conda-forge cxx-compiler
+```
+
 # Shell
 ### Some useful alias
 
