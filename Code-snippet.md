@@ -14,9 +14,16 @@ np.random.seed(seed)
 
 # conda
 
+- Update g++/gcc
 ```bash
 # update g++/gcc
 conda install -c conda-forge cxx-compiler
+```
+
+- conda replacement
+```bash
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
 # Shell
