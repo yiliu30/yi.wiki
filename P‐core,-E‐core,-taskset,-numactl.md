@@ -4,6 +4,9 @@
 - e-core: Efficient-cores
 - low e-core: Low Power Efficient-cores
 
+[Intel® Core™ Ultra 7 Processor 155H](https://www.intel.com/content/www/us/en/products/sku/236847/intel-core-ultra-7-processor-155h-24m-cache-up-to-4-80-ghz/specifications.html)
+
+
 ## How to identify the P-core, E-core
 ```bash
 (llm) (base) sdp@9049fa09fd7b:inc$ lscpu --all --extended
