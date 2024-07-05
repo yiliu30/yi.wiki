@@ -9,7 +9,7 @@
 
 ## How to identify the P-core, E-core
 ```bash
-(llm) (base) sdp@9049fa09fd7b:inc$ lscpu --all --extended
+(llm) (base)$ lscpu --all --extended
 CPU NODE SOCKET CORE ONLINE    MAXMHZ   MINMHZ      MHZ
   0    0      0    0    yes 4800.0000 400.0000 3000.000            <-- MAXMHZ   4800.0000; share core with cpu 1 ; p core
   1    0      0    0    yes 4800.0000 400.0000 3000.000            <-- MAXMHZ   4800.0000; share core with cpu 0 ; p core
