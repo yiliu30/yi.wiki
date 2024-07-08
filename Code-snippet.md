@@ -65,6 +65,10 @@ bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
 # Shell
+### Query NV Capability
+```bash
+nvidia-smi --query-gpu=compute_cap --format=csv
+```
 ### Some useful alias
 
 ```bash
