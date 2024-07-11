@@ -1,5 +1,19 @@
 # Python
 
+### breakpoint
+```python
+# main.py
+a = 1
+breakpoint() # It's a built-in method
+b = a + 1
+# debug it
+# python main.py
+# ignore breakpoint
+# PYTHONBREAKPOINT=1 python main.py
+# https://stackoverflow.com/a/71541003/23445462
+```
+
+
 ### Let's time it
 
 ```python
