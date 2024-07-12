@@ -171,7 +171,7 @@ def generate_torch(model, input_ids, n_generate):
 ```
 
 
-### Win-related
+# Win-related
 ```bash
 #export
 set PYTHONPATH=%PYTHONPATH%;%CD%
