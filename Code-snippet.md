@@ -175,4 +175,4 @@ def generate_torch(model, input_ids, n_generate):
 ```bash
 #export
 set PYTHONPATH=%PYTHONPATH%;%CD%
-``
+```
