@@ -169,3 +169,10 @@ def generate_torch(model, input_ids, n_generate):
 
     return context_time, generate_time
 ```
+
+
+### Win-related
+```bash
+#export
+set PYTHONPATH=%PYTHONPATH%;%CD%
+``
