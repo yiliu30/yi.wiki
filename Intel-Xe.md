@@ -7,7 +7,7 @@
 | **Xe-HPC (High Performance Compute)**  | Data Center/HPC     | Data Center GPU Max (Ponte Vecchio, PVC) | High-performance computing, 8 vector and 8 matrix engines per Xe-core, 512 KB L1 cache |
 | **Xe2**                                |                     |                                          |                                                              |
 
-
+https://www.intel.com/content/www/us/en/docs/oneapi/optimization-guide-gpu/2023-1/intel-xe-gpu-architecture.html
 
 > By ChatGPT
 
