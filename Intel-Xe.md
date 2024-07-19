@@ -9,6 +9,8 @@
 
 https://www.intel.com/content/www/us/en/docs/oneapi/optimization-guide-gpu/2023-1/intel-xe-gpu-architecture.html
 
+https://hc33.hotchips.org/assets/program/conference/day2/hc2021_pvc_final.pdf
+
 > By ChatGPT
 
 Xe -> Xe2 -> 
