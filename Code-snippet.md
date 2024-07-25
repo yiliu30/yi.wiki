@@ -52,6 +52,34 @@ def test_pack(in_features, out_features):
 ```
 
 
+### Compare two objs
+
+```python
+from typing import Optional, Callable, Any, List, Tuple, Dict
+def assert_same(
+    a: Tuple[torch.FloatTensor, Optional[Tuple[torch.FloatTensor, torch.FloatTensor]]],
+    b: Tuple[torch.FloatTensor, Optional[Tuple[torch.FloatTensor, torch.FloatTensor]]],
+):
+    assert len(a) == len(b), f"len: {len(a)} != {len(b)}"
+    for i in range(len(a)):
+        assert type(a[i]) == type(b[i]), f"type: {type(a[i])} != {type(b[i])}"
+        if isinstance(a[i], torch.Tensor):
+            torch.testing.assert_allclose(a[i], b[i])
+        elif isinstance(a[i], tuple):
+            assert_same(a[i], b[i])
+        elif isinstance(a[i], dict):
+            for k in a[i].keys():
+                assert k in b[i], f"key: {k} not in {b[i]}"
+                assert_same(a[i][k], b[i].get(k))
+        elif a[i] is None:
+            assert b[i] is None
+        else:
+            raise ValueError(f"Unsupported type: {type(a[i])}")
+    print("Same!")
+
+```
+
+
 ### Manual seed
 ```python
 seed = 0
