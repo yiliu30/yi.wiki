@@ -1,4 +1,22 @@
 # Python
+### Measure mem
+```python
+def measure_mem():
+    import os
+    import psutil
+    # Get the process ID of the current process
+    pid = os.getpid()
+
+    # Create a Process object for the current process
+    process = psutil.Process(pid)
+
+    # Get the memory usage in bytes
+    memory_info = process.memory_info()
+
+    print(f"RAM mem: {memory_info.rss / 1024 ** 3} GB")
+    print(f"Virtual mem: {memory_info.vms / 1024 ** 3} GB")
+    print(f"Shared mem: {memory_info.shared / 1024 ** 3} GB")
+```
 
 ### breakpoint
 ```python
