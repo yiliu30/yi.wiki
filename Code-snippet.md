@@ -1,4 +1,8 @@
 # Python
+
+- Great register https://github.com/neuralmagic/compressed-tensors/blob/main/src/compressed_tensors/registry/registry.py
+
+
 ### Measure mem
 ```python
 def measure_mem():
