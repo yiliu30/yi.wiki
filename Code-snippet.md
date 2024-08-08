@@ -1,6 +1,19 @@
 # Python
 
-- Great register https://github.com/neuralmagic/compressed-tensors/blob/main/src/compressed_tensors/registry/registry.py
+### breakpoint
+```python
+# main.py
+a = 1
+breakpoint() # It's a built-in method
+b = a + 1
+# debug it
+# python main.py
+# ignore breakpoint
+# PYTHONBREAKPOINT=1 python main.py
+# https://stackoverflow.com/a/71541003/23445462
+```
+### Great register 
+> https://github.com/neuralmagic/compressed-tensors/blob/main/src/compressed_tensors/registry/registry.py
 ```python
 class RegistryMixin:
     """
@@ -70,19 +83,6 @@ def measure_mem():
     print(f"RAM mem: {memory_info.rss / 1024 ** 3} GB")
     print(f"Virtual mem: {memory_info.vms / 1024 ** 3} GB")
     print(f"Shared mem: {memory_info.shared / 1024 ** 3} GB")
-```
-
-### breakpoint
-```python
-# main.py
-a = 1
-breakpoint() # It's a built-in method
-b = a + 1
-# debug it
-# python main.py
-# ignore breakpoint
-# PYTHONBREAKPOINT=1 python main.py
-# https://stackoverflow.com/a/71541003/23445462
 ```
 
 
