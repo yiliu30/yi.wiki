@@ -12,6 +12,15 @@ b = a + 1
 # PYTHONBREAKPOINT=1 python main.py
 # https://stackoverflow.com/a/71541003/23445462
 ```
+
+### WA for logger issue
+```python
+import logging
+logging.basicConfig(level = logging.INFO)
+### Your code
+...
+```
+https://stackoverflow.com/a/57234760/23445462
 ### Great register 
 > https://github.com/neuralmagic/compressed-tensors/blob/main/src/compressed_tensors/registry/registry.py
 ```python
