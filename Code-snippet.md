@@ -12,6 +12,36 @@ b = a + 1
 # PYTHONBREAKPOINT=1 python main.py
 # https://stackoverflow.com/a/71541003/23445462
 ```
+# LLM
+```python
+
+@torch.no_grad()
+def batch_gen_text(model, tokenizer, msg="", prompt="What's AI?", max_tokens = 50, device="cpu"):
+    model = model.to(device)
+    inputs = tokenizer.batch_encode_plus(prompt, return_tensors="pt", padding=True, truncation=True)
+    inputs = move_data_to_device(inputs, device)
+    new_tokens = model.generate(**inputs.to(device), max_length=max_tokens)
+    text = tokenizer.batch_decode(new_tokens, skip_special_tokens=True)
+    for i, t in enumerate(text):
+        print(f"Generated text ({msg}): {t}")
+
+
+def get_example_inputs(tokenizer):
+    iters = 4
+    prompt = "What are we having for dinner?"
+    example_inputs = tokenizer(prompt, return_tensors="pt")
+    for i in range(iters):
+        yield example_inputs
+
+
+def check_package(package_name: str):
+    try:
+        __import__(package_name)
+        return True
+    except ImportError:
+        print(f"Package {package_name} not found.")
+        return False
+```
 
 ### WA for logger issue
 ```python
