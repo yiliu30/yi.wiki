@@ -9,7 +9,7 @@ b = a + 1
 # debug it
 # python main.py
 # ignore breakpoint
-# PYTHONBREAKPOINT=1 python main.py
+# PYTHONBREAKPOINT=0 python main.py
 # https://stackoverflow.com/a/71541003/23445462
 ```
 
