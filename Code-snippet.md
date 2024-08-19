@@ -1,5 +1,10 @@
 # Python
 
+### Tensor mem size
+```python
+mem = lambda a:  a.element_size() * a.nelement() / (1.0 *1024**2)
+```
+
 ### breakpoint
 ```python
 # main.py
