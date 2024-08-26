@@ -1,3 +1,11 @@
+# HPU
+
+### run hpu test
+```bash
+python3 -m pytest  --mode lazy  -sv ./any_mode/test_hpu_fp8_ops_any_mode.py -k test_fp8_gemm_v2_quick
+more details `env_var_in_scope`
+```
+
 # Python
 
 ### Tensor mem size
