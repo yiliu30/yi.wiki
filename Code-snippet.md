@@ -1,3 +1,20 @@
+# Gerrit
+
+```bash
+git push origin HEAD:refs/heads/dev/yi/qdq3
+Warning: Permanently added '...' (RSA) to the list of known hosts.
+Enumerating objects: 36, done.
+Counting objects: 100% (36/36), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (17/17), done.
+Writing objects: 100% (21/21), 6.04 KiB | 6.04 MiB/s, done.
+Total 21 (delta 13), reused 5 (delta 4), pack-reused 0
+remote: Resolving deltas: 100% (13/13)
+remote: Processing changes: refs: 1, done    
+remote: warning: 2dbd908: subject >50 characters; use shorter first paragraph
+To ssh://xxx/proj-name
+ * [new branch]          HEAD -> dev/yi/qdq3
+```
 # HPU
 
 ### run hpu test
