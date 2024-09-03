@@ -23,6 +23,8 @@ python3 -m pytest  --mode lazy  -sv ./any_mode/test_hpu_fp8_ops_any_mode.py -k t
 more details `env_var_in_scope`
 ```
 
+- For example, `mark_step` which is used to trigger execution of accumulated graphs in Lazy mode.
+
 # Python
 
 ### Tensor mem size
