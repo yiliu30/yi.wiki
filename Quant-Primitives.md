@@ -16,4 +16,5 @@ static at::Tensor linear_int8_with_onednn_weight
       +-------------------+--------------+---------------+
     */
 // https://github.com/pytorch/pytorch/blob/5c78c6b05abc1c19dabdb2b41755e8dbf9321e61/aten/src/ATen/native/quantized/cpu/qlinear.cpp#L948-L961
+// https://github.com/pytorch/pytorch/pull/123144
 ```
