@@ -1,3 +1,43 @@
+## Inspect Llama
+### Export LLAMA
+
+```Python
+# Copied from https://huggingface.co/TheBloke/Llama-2-7B-Chat-GPTQ#you-can-then-use-the-following-code
+
+# ==------------------------------------------------------------------------------------------==
+# Set the model name or path
+# CUDA_VISIBLE_DEVICES=None OMP_NUM_THREADS=56 numactl -l -C 0-55  python  test_load.py
+# ==------------------------------------------------------------------------------------------==
+
+model_name_or_path = "meta-llama/Llama-3.2-1B"
+
+
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+import torch
+with torch.no_grad():
+    # To use a different branch, change revision
+    # For example: revision="gptq-4bit-64g-actorder_True"
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    max_new_tokens = 20 if device == "cpu" else 100
+    model = AutoModelForCausalLM.from_pretrained(model_name_or_path).to(device)
+    tokenizer = AutoTokenizer.from_pretrained(model_name_or_path, use_fast=True)
+
+    prompt = "Tell me about AI"
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
+    model.eval()
+    model = model.to(torch.float16)
+    
+    from torch.export import export
+    exported_mod = export(model, (input_ids,))
+    torch.export.save(exported_mod, 'exported_llama32-1b-fp16.pt2')
+```
+
+### Visualize the llama
+ - mlp
+![image](https://github.com/user-attachments/assets/47823182-aa3f-401e-9ad0-e77b630c2999)
+
+
+
 ## Gen test
 ```python
     @dump_elapsed_time()
