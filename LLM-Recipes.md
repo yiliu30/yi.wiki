@@ -33,8 +33,12 @@ with torch.no_grad():
 ```
 
 ### Visualize the llama
+
  - mlp
 ![image](https://github.com/user-attachments/assets/47823182-aa3f-401e-9ad0-e77b630c2999)
+
+- post_layer_norm
+![image](https://github.com/user-attachments/assets/1e41c0f0-bb02-4db0-a5dc-3f47ae4bec84)
 
 
 
