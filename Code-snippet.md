@@ -10,6 +10,13 @@ INDUCTOR_ORIG_FX_SVG=1 INDUCTOR_POST_FUSION_SVG=1
 CUDA_VISIBLE_DEVICES=1
 
 ```
+## Torch Compile Q&A
+- `44 | #include <crypt.h>`
+```bash
+conda install --channel=conda-forge libxcrypt
+export CPATH=/opt/conda/include/
+```
+- https://github.com/stanford-futuredata/ColBERT/issues/309#issuecomment-1958177044
 
 # Torch Recipe
 ### skip init weight
