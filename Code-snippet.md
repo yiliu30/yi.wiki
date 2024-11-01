@@ -16,6 +16,8 @@ CUDA_VISIBLE_DEVICES=1
 ```bash
 TORCH_LOGS_OUT=.torch_logs TORCH_LOGS="all" 
 ```
+- https://pytorch.org/docs/stable/logging.html
+
 
 ## `HPU`
 ```bash
