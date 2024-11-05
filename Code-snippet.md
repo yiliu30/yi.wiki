@@ -127,6 +127,11 @@ remote: warning: xxx: subject >50 characters; use shorter first paragraph
 To ssh://xxx/proj-name
  * [new branch]          HEAD -> dev/yi/qdq3
 ```
+- push and create PR if needed
+```bash
+git push origin HEAD:refs/for/master_next
+```
+
 # HPU
 
 ### run hpu test
