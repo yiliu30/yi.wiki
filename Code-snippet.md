@@ -16,6 +16,10 @@ CUDA_VISIBLE_DEVICES=1
 ```bash
 TORCH_LOGS_OUT=.torch_logs TORCH_LOGS="all" 
 ```
+
+```bash
+TORCH_LOGS_OUT=.torch_logs_recompile TORCH_LOGS="recompiles,recompiles_verbose" 
+```
 - https://pytorch.org/docs/stable/logging.html
 
 
