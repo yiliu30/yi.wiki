@@ -115,6 +115,15 @@ def _(pic, box):
 ```
 - [python-custom-ops-tutorial](https://pytorch.org/tutorials/advanced/python_custom_ops.html#python-custom-ops-tutorial)
 
+# Git
+
+```bash
+git config --global alias.xxx
+git config --global alias.shortcmd 'full command'
+git config --global alias.dn 'diff --name-only'
+
+```
+
 # Gerrit
 
 ```bash
