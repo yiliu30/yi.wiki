@@ -588,6 +588,22 @@ OMP_NUM_THREADS=12 numactl -m 0 -C 0-11  python main.py
 OMP_NUM_THREADS=12 numactl -l -C 0-11  python main.py
 ```
 
+###
+```bash
+OMP_NUM_THREADS=64 numactl -l -m 1 -C 64-127
+nvidia-smi topo -m
+        GPU0    GPU1    GPU2    GPU3    GPU4    GPU5    GPU6    GPU7    CPU Affinity    NUMA Affinity  GPU NUMA ID
+GPU0     X      NV12    NV12    NV12    NV12    NV12    NV12    NV12    0-63,128-191    0              N/A
+GPU1    NV12     X      NV12    NV12    NV12    NV12    NV12    NV12    0-63,128-191    0              N/A
+GPU2    NV12    NV12     X      NV12    NV12    NV12    NV12    NV12    0-63,128-191    0              N/A
+GPU3    NV12    NV12    NV12     X      NV12    NV12    NV12    NV12    0-63,128-191    0              N/A
+GPU4    NV12    NV12    NV12    NV12     X      NV12    NV12    NV12    64-127,192-255  1              N/A
+GPU5    NV12    NV12    NV12    NV12    NV12     X      NV12    NV12    64-127,192-255  1              N/A
+GPU6    NV12    NV12    NV12    NV12    NV12    NV12     X      NV12    64-127,192-255  1              N/A
+GPU7    NV12    NV12    NV12    NV12    NV12    NV12    NV12     X      64-127,192-255  1              N/A
+
+```
+
 ### taskset
 ```bash
 taskset -c 0-11 python xxx
