@@ -24,6 +24,12 @@ TORCH_LOGS_OUT=.torch_logs_recompile TORCH_LOGS="recompiles,recompiles_verbose"
 
 
 ## `HPU`
+
+find `error`
+```bash
+HABANA_LOGS=.habana_logs LOG_LEVEL_ALL=1 
+```
+
 ```bash
 HABANA_LOGS=.habana_logs LOG_LEVEL_ALL_PT=1 TORCH_COMPILE_DEBUG=1
 ```
