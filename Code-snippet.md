@@ -35,7 +35,12 @@ HABANA_LOGS=.habana_logs LOG_LEVEL_ALL_PT=1 TORCH_COMPILE_DEBUG=1 PT_ENABLE_INT6
 ``` bash
 GRAPH_VISUALIZATION=1
 ```
+- pytest
+```bash
+cd  pytorch-integration/tests/pytest_working
+HABANA_LOGS=.habana_logs_moe_op_fp8_lazy_2  GRAPH_VISUALIZATION=1  LOG_LEVEL_ALL_PT=1  pytest -svv  ./any_mode/test_hpu_mixture_of_experts.py -k test_mixture_of_experts_fp8
 
+```
 
 
 ## Torch Compile Q&A
