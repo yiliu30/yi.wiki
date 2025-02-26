@@ -47,6 +47,138 @@ cd  pytorch-integration/tests/pytest_working
 HABANA_LOGS=.habana_logs_moe_op_fp8_lazy_2  GRAPH_VISUALIZATION=1  LOG_LEVEL_ALL_PT=1  pytest -svv  ./any_mode/test_hpu_mixture_of_experts.py -k test_mixture_of_experts_fp8
 
 ```
+## Multiple Cards
+```
+
+```
+import torch
+from habana_frameworks.torch import core as htcore
+import torch.distributed
+
+htcore.hpu_initialize()
+a = torch.tensor([1, 2, 3])
+device = torch.device("hpu")
+a.to(device)
+print(a)
+print(f"torch version: {torch.__version__}")
+
+
+import torch
+import habana_frameworks.torch.dynamo.compile_backend
+
+# input_cpu = torch.randint(size=[3,4], low=-10, high=10, dtype=torch.int32)
+# input_hpu = input_cpu.to("hpu")
+
+# def fn(input, other):
+#     return torch.div(input, other)
+
+# output_cpu = fn(input_cpu, 0.6)
+# output_hpu = fn(input_hpu, 0.6)
+
+# print(output_cpu)
+# print(output_hpu.cpu())
+
+# init torch distributed group
+import torch.distributed as dist
+
+dist.init_process_group(backend="hccl")
+
+
+# torch.distributed.get_rank() if torch.distributed.is_initialized() else -1
+def run():
+    import time
+
+    with torch.device("hpu"):
+        for i in range(1000000):
+            M, N, K = 4096, 4096, 4096
+            a = torch.randn(M, N)
+            b = torch.randn(N, K)
+            out = a @ b
+            if i % 100 == 0:
+                print(out.shape)
+                rank = torch.distributed.get_rank() if torch.distributed.is_initialized() else -1
+                print(f"Rank {rank} iteration {i}")
+                torch.distributed.barrier()
+            htcore.mark_step()
+            time.sleep(1)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local-rank", "--local_rank", type=int)
+    args = parser.parse_args()
+    run()
+
+"""
+ python -m torch.distributed.run  --nproc-per-node 8  keep_run.py 
+"""
+
+
+```
+# Test PyTorch NCCL
+import torch
+import torch.distributed as dist
+dist.init_process_group(backend="nccl")
+local_rank = dist.get_rank() % torch.cuda.device_count()
+torch.cuda.set_device(local_rank)
+data = torch.FloatTensor([1,] * 128).to("cuda")
+dist.all_reduce(data, op=dist.ReduceOp.SUM)
+torch.cuda.synchronize()
+value = data.mean().item()
+world_size = dist.get_world_size()
+assert value == world_size, f"Expected {world_size}, got {value}"
+
+print("PyTorch NCCL is successful!")
+
+# Test PyTorch GLOO
+gloo_group = dist.new_group(ranks=list(range(world_size)), backend="gloo")
+cpu_data = torch.FloatTensor([1,] * 128)
+dist.all_reduce(cpu_data, op=dist.ReduceOp.SUM, group=gloo_group)
+value = cpu_data.mean().item()
+assert value == world_size, f"Expected {world_size}, got {value}"
+
+print("PyTorch GLOO is successful!")
+
+if world_size <= 1:
+    exit()
+
+# Test vLLM NCCL, with cuda graph
+from vllm.distributed.device_communicators.pynccl import PyNcclCommunicator
+
+pynccl = PyNcclCommunicator(group=gloo_group, device=local_rank)
+# pynccl is enabled by default for 0.6.5+,
+# but for 0.6.4 and below, we need to enable it manually.
+# keep the code for backward compatibility when because people
+# prefer to read the latest documentation.
+pynccl.disabled = False
+
+s = torch.cuda.Stream()
+with torch.cuda.stream(s):
+    data.fill_(1)
+    out = pynccl.all_reduce(data, stream=s)
+    value = out.mean().item()
+    assert value == world_size, f"Expected {world_size}, got {value}"
+
+print("vLLM NCCL is successful!")
+
+g = torch.cuda.CUDAGraph()
+with torch.cuda.graph(cuda_graph=g, stream=s):
+    out = pynccl.all_reduce(data, stream=torch.cuda.current_stream())
+
+data.fill_(1)
+g.replay()
+torch.cuda.current_stream().synchronize()
+value = out.mean().item()
+assert value == world_size, f"Expected {world_size}, got {value}"
+
+print("vLLM NCCL with cuda graph is successful!")
+
+dist.destroy_process_group(gloo_group)
+dist.destroy_process_group()
+```
+- https://docs.vllm.ai/en/latest/getting_started/troubleshooting.html#incorrect-hardware-driver
 
 
 ## Torch Compile Q&A
