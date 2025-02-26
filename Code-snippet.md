@@ -48,9 +48,7 @@ HABANA_LOGS=.habana_logs_moe_op_fp8_lazy_2  GRAPH_VISUALIZATION=1  LOG_LEVEL_ALL
 
 ```
 ## Multiple Cards
-```
-
-```
+```python
 import torch
 from habana_frameworks.torch import core as htcore
 import torch.distributed
@@ -114,9 +112,10 @@ if __name__ == "__main__":
 """
  python -m torch.distributed.run  --nproc-per-node 8  keep_run.py 
 """
-
-
 ```
+
+
+```python
 # Test PyTorch NCCL
 import torch
 import torch.distributed as dist
