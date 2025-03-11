@@ -271,6 +271,10 @@ git config --global alias.dn 'diff --name-only'
 
 ```
 
+## VSCODE
+- Save pwd
+- https://stackoverflow.com/a/72650548
+
 # Gerrit
 
 ```bash
