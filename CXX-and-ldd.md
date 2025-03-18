@@ -45,7 +45,7 @@
   ```bash
   LD_DEBUG=libs <YOUR_APP> 2>&1 | grep libSynMMM.so
 
-
+https://gist.github.com/yiliu30/9ceb9c073dcf6b17b21a411d745aca14
 
 ### Common cmds
 
