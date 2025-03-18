@@ -1,3 +1,52 @@
+# How to Check Which `libSynMMM.so` is Used by a Process
+
+### ​**1. Check `/proc/<PID>/maps`**
+- ​**Purpose**: List memory-mapped files (including loaded libraries) for a running process.
+- ​**Steps**:
+  1. Find the Process ID (`PID`):  
+     ```bash
+     ps aux | grep <APP_NAME>
+     ```
+  2. List loaded libraries:  
+     ```bash
+     cat /proc/<PID>/maps | grep libSynMMM.so
+     ```
+- ​**Output**: Full path of the loaded library (e.g., `/home/user1/qppp/p121/bin/latest/libSynMMM.so`).
+
+---
+
+### ​**2. Use `lsof`**
+- ​**Purpose**: List open files by a process.  
+- ​**Steps**:
+  1. Find the PID (as above).  
+  2. Filter for the library:  
+     ```bash
+     lsof -p <PID> | grep libSynMMM.so
+     ```
+- ​**Output**: Path of the loaded library.
+
+---
+
+### ​**3. Use `pmap`**
+- ​**Purpose**: Show memory mappings of a process.  
+- ​**Steps**:
+  1. Find the PID (as above).  
+  2. Filter for the library:  
+     ```bash
+     pmap <PID> | grep libSynMMM.so
+     ```
+- ​**Output**: Memory address and path of the loaded library.
+
+
+
+### ​**4. Use `LD_DEBUG` (Debugging)**  
+- ​**Purpose**: Trace library loading in real-time.  
+- ​**Steps**:
+  ```bash
+  LD_DEBUG=libs <YOUR_APP> 2>&1 | grep libSynMMM.so
+
+
+
 ### Common cmds
 
 ```bash
