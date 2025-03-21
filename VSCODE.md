@@ -14,3 +14,7 @@ Host target-box
     ProxyCommand ssh -q -W %h:%p jump-box
 ```
 - https://code.visualstudio.com/blogs/2019/10/03/remote-ssh-tips-and-tricks#_proxycommand
+
+
+### Save pwd
+https://stackoverflow.com/a/72650548
