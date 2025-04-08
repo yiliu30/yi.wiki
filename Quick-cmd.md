@@ -9,3 +9,7 @@ find_files() {
 }
 
 ```
+
+```bash
+LOG_LEVEL_PASS_MANAGER=1  LOG_LEVEL_DATA_TYPES=0 HABANA_LOGS=.habana_logs408-dtype  GRAPH_VISUALIZATION=1   ENABLE_EXPERIMENTAL_FLAGS=1 ENABLE_GVD=1   python test_remove_dq_q.py
+```
