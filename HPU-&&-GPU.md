@@ -1,3 +1,5 @@
+### HPU Profiler
+
 ```bash
 
 export HABANA_PROFILE=1
