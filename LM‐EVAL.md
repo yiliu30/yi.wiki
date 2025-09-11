@@ -67,3 +67,15 @@ output_log_file_name="${taskname}_${timestamp}"
     --trust_remote_code \
     --output_path $output_log_file_name 2>&1 | tee "${output_log_file_name}.out"
 ```
+
+### Install
+```bash
+pip install lm-eval==0.4.8
+
+```
+```bash
+TypeError: LLM.generate() got an unexpected keyword argument 'prompt_token_ids'
+```
+- `pip install lm-eval>0.4.9`
+
+
