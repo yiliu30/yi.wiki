@@ -299,7 +299,14 @@ To ssh://xxx/proj-name
 ```bash
 git push origin HEAD:refs/for/master_next
 ```
-
+### LLMC
+- skip gate
+```json
+    "ignore": [
+      "lm_head",
+        "re:.*mlp\\.gate.*"
+    ],
+```
 
 ### Github Markdown
 
