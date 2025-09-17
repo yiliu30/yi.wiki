@@ -79,3 +79,10 @@ TypeError: LLM.generate() got an unexpected keyword argument 'prompt_token_ids'
 - `pip install lm-eval>0.4.9`
 
 
+### Lm-eval MMMU
+```
+@mengni
+vllm (pretrained=/mengni/scout_mxfp4/Llama-4-Scout-w4g32,tensor_parallel_size=2,max_model_len=8192,max_num_seqs=1024,max_gen_toks=2048,kv_cache_dtype=auto,enable_expert_parallel=True,gpu_memory_utilization=0.7), gen_kwargs: (max_gen
+_toks=2048), limit: None, num_fewshot: None, batch_size: 1
+```
+
