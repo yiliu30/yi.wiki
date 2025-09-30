@@ -49,6 +49,24 @@ lm_eval --model local-completions \
     2>&1 | tee "benchmark_logs/${EVAL_LOG_NAME}.log"
     
 ```
+
+### use vllm scheduler
+```bash
+HF_ALLOW_CODE_EVAL=1 \
+lm_eval --model local-chat-completions \
+    --tasks $task_name \
+    --apply_chat_template \
+    --model_args model=${model_path},base_url=http://127.0.0.1:${port}/v1/chat/completions,num_concurrent=256,max_retries=1000,timeout=600,max_length=${max_length},max_gen_toks=${max_gen_toks} \
+    --batch_size ${batch_size}  \
+    --gen_kwargs="max_gen_toks=${max_gen_toks}" \
+    --confirm_run_unsafe_code \
+    --log_samples \
+    --include_path /home/yliu7/workspace/inc/3rd-party/vllm/examples/offline_inference/basic/gpt_oss_gsm8k/ \
+    --output_path "benchmark_logs/$EVAL_LOG_NAME" \
+    2>&1 | tee "benchmark_logs/${EVAL_LOG_NAME}.log"
+
+```
+
 #### HF BACKEND
 
 ```bash
