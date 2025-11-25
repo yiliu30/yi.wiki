@@ -27,7 +27,12 @@ TORCH_LOGS_OUT=.torch_logs_recompile TORCH_LOGS="recompiles,recompiles_verbose"
 ```bash
 ENABLE_EXPERIMENTAL_FLAGS=1 PRINT_FILE_AND_LINE=1  LOG_LEVEL_PASS_MANAGER=1  LOG_LEVEL_ALL=1 HABANA_LOGS=.habana_logs-515  GRAPH_VISUALIZATION=1  
 ```
-
+```bash
+GRAPH_VISUALIZATION=1   /opt/habanalabs/bin/synrec.py  bash run_inc_calib.sh 
+```
+```bash
+ HABANA_LOGS=.gpt-oss-graph-data-2nd  LOG_LEVEL_GRAPH_DATA=1 GRAPH_VISUALIZATION=1  bash run_inc_calib.sh 
+```
 
 find `error`
 ```bash
